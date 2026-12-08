@@ -123,7 +123,7 @@ First example - set the value for the earliest requested delivery date:
 
 Second example - set the value for the latest collection booking date. This is one is slightly different as it expects a time stamp:&#x20;
 
-```text
+```text Latest collection booking 
 DATA:
       time_stamp        TYPE /aeb/01_char22.
 
