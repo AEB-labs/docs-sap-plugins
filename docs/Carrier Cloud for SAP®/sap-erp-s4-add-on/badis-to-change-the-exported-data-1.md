@@ -109,14 +109,27 @@ DATA:
 
 <br />
 
-### Change earliest requested delivery date
+### Change the requested delivery date or collection booking date
 
 A couple of fields can be set in the BAdI using the interface DATA of type /AEB/IF_PA_PB_DL_SHP_REQ_DO.  When working with this, use the according set-methods or get methods.
 
-Example: Set the field for the earliest requested delivery date
+First example - set the value for the earliest requested delivery date:
 
-```text Earliest req. date
+```text Earliest requested delivery date
  ch_shp_req_do-data->set_earliest_requested_dlv_dat( 
         im_nullable_value_factory->char_19( '20220101121212' )  ).  
+
+```
+
+Second example - set the value for the latest collection booking date. This is one is slightly different as it expects a time stamp:&#x20;
+
+```text
+DATA:
+      time_stamp        TYPE /aeb/01_char22.
+
+CONVERT DATE '20261214' TIME '000000' 
+        INTO TIME STAMP DATA(lv_time_stamp) TIME ZONE 'UTC'.
+time_stamp = lv_time_stamp.
+ch_shp_req_do-data->set_latest_coll_booking_date( im_nullable_value_factory->char_22( time_stamp ) ).
 
 ```
