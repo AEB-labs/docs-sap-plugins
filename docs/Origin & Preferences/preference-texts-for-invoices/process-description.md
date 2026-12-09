@@ -11,8 +11,7 @@ next:
   description: ''
   pages:
     - type: basic
-      slug: >-
-        example-for-method-aebcl_wu_pb_pref_chk_inv_bc-determine_preference_texts
+      slug: example-for-method-aebcl_wu_pb_pref_chk_inv_bc-determine_preference_texts
       title: Implementation examples
 ---
 # Print preferential data on documents
@@ -108,6 +107,10 @@ This method returns an indicator that specifies for the invoice if a declaration
 
 This method determines the non-preferential country of origin ("non-preferential origin") from the Material Monitor threshold data (/AEB/WUMMDMON) for every item. If no value can be determined from the data, the country of origin from the material master is returned.
 
+### GET_CHECK_RESULT
+
+Returns further information about the check result.&#x20;
+
 # Further functions
 
 | Function module              | Description                                                  |
@@ -117,5 +120,3 @@ This method determines the non-preferential country of origin ("non-preferential
 | Class                | Description                                                                             |
 | :------------------- | :-------------------------------------------------------------------------------------- |
 | /AEB/CL_WU_PB_MMD_BC | Read the complete material (threshold value) entry from the business service management |
-
-<br />
