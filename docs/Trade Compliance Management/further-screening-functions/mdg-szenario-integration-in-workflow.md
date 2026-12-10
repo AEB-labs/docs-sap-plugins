@@ -1,6 +1,6 @@
 ---
-title: MDG scenario -  Integration in workflow
-excerpt: Synchronous check function for Business partner
+title: MDG scenario -  Integration in the workflow
+excerpt: Synchronous check function for business partners
 deprecated: false
 hidden: false
 metadata:
