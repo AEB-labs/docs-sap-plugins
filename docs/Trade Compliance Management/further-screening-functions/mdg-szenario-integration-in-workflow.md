@@ -17,10 +17,10 @@ For SAP Master Data Governance (SAP MDG) integrations, use class /AEB/CL_CMP_PB_
 Configure the workflow to perform these actions in order:
 
 1. Save the business partner using the data from the change request.
-2. Run the business partner compliance check using /AEB/CL_CMP_PB_SYNC_CHK_BC. Note: The business partner must already be saved when the check runs. The check reads the saved data directly from the business partner tables
-3. If the check returns a critical result, the workflow must wait for compliance result handling to complete.
-4. &#x20;The call to the result-handling BAdI signals that the workflow can resume. If an error occurs, your IT team must investigate the cause. The user must then manually restart the current workflow so that the business partner check runs again.
-5. If the check returns no critical result anymore, replicate the business partner to the target systems.
+2. Run the business partner compliance check using /AEB/CL_CMP_PB_SYNC_CHK_BC. Note: The business partner must already be saved when the check runs because it reads the saved data directly from the business partner tables.&#x20;
+3. If the check returns a critical result, the workflow must wait for compliance result handling to complete. (until the result-handling BAdI is called, see next step)&#x20;
+4. &#x20;The call to the result-handling BAdI signals that the workflow can resume.&#x20;
+5. Now the workflow replicates the business partner to the target systems.
 
 Example implementation:
 
@@ -73,6 +73,8 @@ TRY.
 ENDTRY.
 ```
 
+<br />
+
 A business add-in (BAdI) is called to handle the result of every compliance check. If the check runs from an SAP MDG workflow, the result handling should not create a to-do item.
 
 If the workflow pauses because of a critical result, the business partner is subsequently released in the Compliance Monitor. Use the following BAdIs to handle the release result.
@@ -101,3 +103,9 @@ if im_entry_mo->get_status_id( ) = 'J'. "Status forbidden, this was a real match
 		im_entry_mo->set_mdg_chg_req_no( ).
 endif.
 ```
+
+<br />
+
+If an error occurs, your IT team must investigate the cause. The user must then manually restart the current workflow so that the business partner check runs again.
+
+<br />
