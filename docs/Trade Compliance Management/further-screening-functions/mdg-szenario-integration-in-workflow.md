@@ -79,9 +79,9 @@ A business add-in (BAdI) is called to handle the result of every compliance chec
 
 But if the workflow pauses because of a critical result, the business partner is subsequently released in the Compliance Monitor. Use the following BAdIs to handle the release result:
 
-* /AEB/CMP_BUS_PRT_02 (Suspicious partner found)
-* /AEB/CMP_BUS_PRT_03 (Nothing suspicious found)
-* /AEB/CMP_BUS_PRT_07 (Suspicious partner was released)<br />
+* /AEB/CMP_BUS_PRT_02 (Suspicious partner found) - workflow still on hold&#x20;
+* /AEB/CMP_BUS_PRT_03 (Nothing suspicious found) - workflow continues
+* /AEB/CMP_BUS_PRT_07 (Suspicious partner was released) -workflow continues<br />
 
   All BAdIs above have these parameters:
 * im_entry_mo, which could be used to change the mdg_chg_req_no
