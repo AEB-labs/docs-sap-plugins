@@ -18,9 +18,9 @@ Configure the workflow to perform these actions in order:
 
 1. Save the business partner using the data from the change request.
 2. Run the business partner compliance check using /AEB/CL_CMP_PB_SYNC_CHK_BC. Note: The business partner must already be saved when the check runs. The check reads the saved data directly from the business partner tables
-3. Replicate the business partner to the target systems.
-4. If the check returns a critical result, the workflow must wait for compliance result handling to complete.
-5. &#x20;The call to the result-handling BAdI signals that the workflow can resume. If an error occurs, your IT team must investigate the cause. The user must then manually restart the current workflow so that the business partner check runs again.
+3. If the check returns a critical result, the workflow must wait for compliance result handling to complete.
+4. &#x20;The call to the result-handling BAdI signals that the workflow can resume. If an error occurs, your IT team must investigate the cause. The user must then manually restart the current workflow so that the business partner check runs again.
+5. Replicate the business partner to the target systems.
 
 Example implementation:
 
