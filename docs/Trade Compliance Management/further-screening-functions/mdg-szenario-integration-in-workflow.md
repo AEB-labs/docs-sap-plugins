@@ -10,7 +10,7 @@ metadata:
 next:
   description: ''
 ---
-# Running a Compliance Check from an SAP MDG Workflow
+## Running a Compliance Check from an SAP MDG Workflow
 
 For SAP Master Data Governance (SAP MDG) integrations, use class /AEB/CL_CMP_PB_SYNC_CHK_BC to run a compliance check on a business partner from within a workflow.
 
@@ -73,11 +73,11 @@ TRY.
 ENDTRY.
 ```
 
-<br />
+## Handle result of the compliance check&#x20;
 
-A business add-in (BAdI) is called to handle the result of every compliance check. If the check runs from an SAP MDG workflow, the result handling should not create a to-do item.
+A business add-in (BAdI) is called to handle the result of every compliance check. If the check runs from an SAP MDG workflow, handling the result here is not necessary.&#x20;
 
-If the workflow pauses because of a critical result, the business partner is subsequently released in the Compliance Monitor. Use the following BAdIs to handle the release result.
+But if the workflow pauses because of a critical result, the business partner is subsequently released in the Compliance Monitor. Use the following BAdIs to handle the release result:
 
 * /AEB/CMP_BUS_PRT_02 (Suspicious partner found)
 * /AEB/CMP_BUS_PRT_03 (Nothing suspicious found)
