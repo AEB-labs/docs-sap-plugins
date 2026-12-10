@@ -73,15 +73,18 @@ TRY.
 ENDTRY.
 ```
 
-In every case of an check we call a BADI to handle the result. In case of the check out of the workflow there should not be a todo. But the next step, after a workflow is stopped because of a critical result, the business partner would be released from the Compliance Monitor and this result can be handled via the following BADIs. 
+A business add-in (BAdI) is called to handle the result of every compliance check. If the check runs from an SAP MDG workflow, the result handling should not create a to-do item.
 
-* /AEB/CMP\_BUS\_PRT\_02 (Suspicious found)
-* /AEB/CMP\_BUS\_PRT\_03 (Nothing suspicious)
-* /AEB/CMP\_BUS\_PRT\_07 (Suspicious became good)\
-  All BADIs have 3 parameters:
-* im\_entry\_mo, which could be used to change the mdg\_chg\_req\_no
-* im\_check\_context, which could be used to indentify where you called from (Monitor, SyncCheck ....)
-* im\_ous\_chk\_res\_do, the check results of all org units, which could be used to compare different results
+If the workflow pauses because of a critical result, the business partner is subsequently released in the Compliance Monitor. Use the following BAdIs to handle the release result.
+
+* /AEB/CMP_BUS_PRT_02 (Suspicious partner found)
+* /AEB/CMP_BUS_PRT_03 (Nothing suspicious found)
+* /AEB/CMP_BUS_PRT_07 (Suspicious partner was released)<br />
+
+  All BAdIs above have these parameters:
+* im_entry_mo, which could be used to change the mdg_chg_req_no
+* im_check_context, which could be used to indentify where you called from (Monitor, SyncCheck ....)
+* im_ous_chk_res_do, the check results of all org units, which could be used to compare different results
 
 ```text Implementation of /AEB/CMP_BUS_PRT_07 & /AEB/CMP_BUS_PRT_03
 IF im_check_context->get_check_context( ) <> im_check_context->c_chk_context_sync "Sync context is set if called from workflow
