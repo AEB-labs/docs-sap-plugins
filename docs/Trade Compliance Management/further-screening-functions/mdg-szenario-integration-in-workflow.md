@@ -10,16 +10,19 @@ metadata:
 next:
   description: ''
 ---
-For the integration in a SAP MDG System we provide some functions to implement a compliance check for business partners from the workflow. 
+# Running a Compliance Check from an SAP MDG Workflow
 
-Let us start with the check out of an workflow. For this case we provide the class /AEB/CL\_CMP\_PB\_SYNC\_CHK\_BC. 
+For SAP Master Data Governance (SAP MDG) integrations, use class /AEB/CL_CMP_PB_SYNC_CHK_BC to run a compliance check on a business partner from within a workflow.
 
-The first step is to ensure that in the workflow the 2 final steps of the workflow saving the change request as a business partner and replicating it to the target systems are separated into two steps.  
+Configure the workflow to perform these actions in order:
 
-Then, between saving and replicating, the business partner check can be called via this class. It is\
-important that at that time the business partner has already been saved. The check use the data from the business partner tables. Not from the workflow/the change request. 
+1. Save the business partner using the data from the change request.
+2. Run the business partner compliance check using /AEB/CL_CMP_PB_SYNC_CHK_BC. Note: The business partner must already be saved when the check runs. The check reads the saved data directly from the business partner tables
+3. Replicate the business partner to the target systems.
+4. If the check returns a critical result, the workflow must wait for compliance result handling to complete.
+5. &#x20;The call to the result-handling BAdI signals that the workflow can resume. If an error occurs, your IT team must investigate the cause. The user must then manually restart the current workflow so that the business partner check runs again.
 
-In case the result of the check is critical workflow has to wait until the Compliance result handling is completed (Until resulthandling BADI is called). In case an error occurs IT has to check for the reason of the error and user has to manually restart the current workflow (Check business partner has to be called again).
+Example implementation:
 
 ```text Call the check and handle the result
 PARAMETERS: bu_prt TYPE bu_partner.
